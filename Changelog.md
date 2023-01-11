@@ -1,5 +1,24 @@
 # This page contains older changes no longer listed in Readme:
 
+##### Changes in 3.3.1 (Released: 2021-10-23):
+   - Fixed some issues in InterfaceCodeGenerator related to signal constructors, thanks to [poeschel](https://github.com/poeschel) ([PR#146](https://github.com/hypfvieh/dbus-java/pull/146))
+   - Fixed some issues in InterfaceCodeGenerator related to usage of Tuples, thanks to [poeschel](https://github.com/poeschel) ([PR#147](https://github.com/hypfvieh/dbus-java/pull/147))
+   - Improved SASL authentication with domain sockets on OS X, thanks to [brett-smith](https://github.com/brett-smith) ([PR#148](https://github.com/hypfvieh/dbus-java/pull/148))
+   - Fixed some issues related to marshalling/unmarshalling of Tuples, thanks to [poeschel](https://github.com/poeschel) ([PR#149](https://github.com/hypfvieh/dbus-java/pull/149))
+   - Fixed various issues in Introspection generation introduced with [PR#143](https://github.com/hypfvieh/dbus-java/pull/143) and in marshalling caused by  [PR#149](https://github.com/hypfvieh/dbus-java/pull/149)
+   - Fixed issue with interupted status of thread got lost after a synchronous method call was interrupted [#150](https://github.com/hypfvieh/dbus-java/issues/150)
+   
+##### Changes in 3.3.0 (Released: 2021-03-17):
+  *CAUTION* - This version may contain breaking changes!!
+  - Removed usage of java-utils
+  - Moved Hexdump class from org.freedesktop to org.freedesktop.dbus.utils
+  - Moved DBus interface from org.freedesktop to org.freedesktop.dbus.interfaces
+  - Modulize dbus-java ([PR#125](https://github.com/hypfvieh/dbus-java/pull/125), thanks to [brett-smith](https://github.com/brett-smith))
+  - DBusConnection.getConnection(DBusBusType _bustype) will no longer throw RuntimeException but DBusConnectionException if something went wrong establishing DBus connection [#128](https://github.com/hypfvieh/dbus-java/issues/128)
+  - Support annotation to specify properties provided by an exported object (DBusProperty annotation) ([PR#131](https://github.com/hypfvieh/dbus-java/pull/131)/[#130](https://github.com/hypfvieh/dbus-java/issues/130)), thanks to [mk868](https://github.com/mk868)
+  - Added support for the new DBusProperty annotations in InterfaceCodeGenerator Util ([PR#132](https://github.com/hypfvieh/dbus-java/pull/132)), thanks to [mk868](https://github.com/mk868)
+  - License changed from LGPLv2 to MIT
+
 ##### Changes in 3.2.4:
   - Improved logging usage of Arrays.deepToString(Object[]), so this message will not be called in log statements if the loglevel is not enabled
   - Improved usage of regex and length checks [#119](https://github.com/hypfvieh/dbus-java/issues/119) & [PR#120](https://github.com/hypfvieh/dbus-java/pull/120) (thanks to [OlegAndreych](https://github.com/OlegAndreych))
