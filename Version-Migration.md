@@ -45,7 +45,7 @@ The changes were required due to the support of native-unixsocket which is using
 
 With dbus-java 4.x, java.nio is used for all transports and therefore required changes on the SPI. ISocketProvider will now use SocketChannel instead of Socket in the exported methods.
 
-## Migration from 4.x to 5.x
+# Migration from 4.x to 5.x
 
 _(currently under development, see branch 5x-develop)_
 
