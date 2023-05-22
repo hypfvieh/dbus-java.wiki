@@ -57,3 +57,9 @@ Due to changes required for supported endianess per connection, some classes wer
 All sub classes of `Message` super class now only have protected constructors.
 Creation of any kind of `Message` should be done by the `MessageFactory` instance provided in each connection.
 The `MessageFactory` class has been improved to create various `Message` derived object.
+
+Using server side connections now requires to call `connection.listen()` on the created connection object.
+The connection object will be created by either `DirectConnectionBuilder` or `DBusConnectionBuilder` like before.
+The difference is that server-side connections (listening connections) will no longer automatically call `accept()` on the
+created listening socket.
+This was a necessary improvement to allow proper bootstrapping of a server side (e.g. export objects and do stuff *before* the first client can connect). The `listen()` call will return the current client `TransportConnection`.
